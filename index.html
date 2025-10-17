@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>ArcGIS Map Editor</title>
+  
+  <link rel="stylesheet" href="https://js.arcgis.com/4.28/esri/themes/light/main.css" />
+  
+  <style>
+    html,
+    body,
+    #viewDiv {
+      padding: 0;
+      margin: 0;
+      height: 100%;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div id="viewDiv"></div>
+  
+  <script src="https://js.arcgis.com/4.28/"></script>
+  <script>
+    require([
+      "esri/config",
+      "esri/WebMap",
+      "esri/views/MapView",
+      "esri/widgets/Editor"
+    ], function(esriConfig, WebMap, MapView, Editor) {
+      
+      // Set API key
+      esriConfig.apiKey = "AAPTxy8BH1VEsoebNVZXo8HurMs_X9BT1ajsX3hduWjNSeBB-Xqlu63rc8f9CaCdwYXdRSs3MGU7tX6tK1NcuA3-GT_q0kEQI1tqh1n6KiubgZXqB8_YgpPG-xNcFm-IexkuAftjlwAQ49SROB3G8TZd3gyzKrPrzKZ_GdXHj-VygZp4qHoE7DRFQTPpSVkHpdr22LqvT5swPbsjjhxkytMKj64cyrOUsYb1Mpd2xERKCBk.AT1_t5WanZa6";
+      
+      // Load the web map
+      const webmap = new WebMap({
+        portalItem: {
+          id: "7e2f12204afe4ffc8d1276596cbcead0"
+        }
+      });
+      
+      // Create the map view
+      const view = new MapView({
+        container: "viewDiv",
+        map: webmap
+      });
+      
+      // Wait for the view to load
+      view.when(function() {
+        // Create the Editor widget
+        const editor = new Editor({
+          view: view,
+          allowedWorkflows: ["create", "update"],
+          visibleElements: {
+            snappingControls: false
+          }
+        });
+        
+        // Add the editor widget to the view
+        view.ui.add(editor, "top-right");
+        
+        console.log("Map and Editor loaded successfully!");
+      }).catch(function(error) {
+        console.error("Error loading map:", error);
+      });
+      
+    });
+  </script>
+</body>
+</html>
